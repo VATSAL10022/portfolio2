@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vatsal Srivastava — Portfolio v2 Interactivity
+   Vatsal Srivastava: portfolio v2 Interactivity
    Progressive-enhancement vanilla JS (no dependencies)
    ========================================================================== */
 
@@ -53,6 +53,28 @@
       });
     }, { threshold: 0.08 });
     reveals.forEach(el => revObs.observe(el));
+  }
+
+  /* ---------- Data motion: evidence bars and ETL flow run only while visible ---------- */
+  const motionOK = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionOK) {
+    const bars = Array.from(document.querySelectorAll('.evidence'));
+    bars.forEach(el => el.classList.add('wait'));
+    const barObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('wait');
+        barObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+    bars.forEach(el => barObs.observe(el));
+
+    const etl = document.querySelector('.etl-panel');
+    if (etl) {
+      new IntersectionObserver(entries => {
+        entries.forEach(entry => etl.classList.toggle('running', entry.isIntersecting));
+      }, { threshold: 0.3 }).observe(etl);
+    }
   }
 
   /* ---------- Mobile navigation drawer ---------- */
@@ -128,6 +150,9 @@
         const match = filter === 'all' || card.getAttribute('data-category') === filter;
         card.classList.toggle('hidden', !match);
         if (match) card.classList.remove('pre');
+        if (match && motionOK && card.animate) {
+          card.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+        }
       });
     });
   });
@@ -155,6 +180,9 @@
         if (img) {
           img.src = items[idx].src;
           img.alt = items[idx].alt;
+          if (motionOK && img.animate) {
+            img.animate([{ opacity: 0, transform: 'scale(0.985)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+          }
         }
         if (caption) caption.textContent = items[idx].caption;
       });
@@ -233,87 +261,87 @@
   /* ---------- Case Study Modal ---------- */
   const CASE_STUDIES = {
     retail: {
-      eyebrow: 'Case Study · Python · SQL · Power BI',
-      title: 'Retail Sales & Customer Analysis',
+      eyebrow: 'Case study: Python, SQL, Power BI',
+      title: 'Retail Sales and Customer Analysis',
       repo: 'https://github.com/VATSAL10022/retail-sales-customer-analysis',
       html: `
         <h4>Business Problem</h4>
-        <p>Management of a UK online gift retailer (Dec 2009 – Dec 2011, UCI Online Retail II) needed clear answers on revenue seasonality, product concentration, high-value customers, churn risk, and post-purchase retention.</p>
+        <p>Management of a UK online gift retailer (December 2009 to December 2011, from the UCI Online Retail II dataset) needed clear answers on revenue seasonality, product concentration, high-value customers, churn risk, and post-purchase retention.</p>
 
-        <h4>Data Cleaning Funnel (<code>src/clean_data.py</code>)</h4>
+        <h4>How the data was cleaned (<code>src/clean_data.py</code>)</h4>
         <div class="data-table-wrap">
           <table class="data-table">
             <thead><tr><th>Cleaning Step</th><th class="num">Rows</th></tr></thead>
             <tbody>
               <tr><td>Raw rows (2 workbook sheets combined)</td><td class="num">1,067,371</td></tr>
-              <tr><td>Exact duplicate rows removed</td><td class="num">−34,335</td></tr>
-              <tr><td>Purchases later reversed by cancellation (1:1 match)</td><td class="num">−4,938</td></tr>
-              <tr><td>Cancellation rows (invoice starts with 'C')</td><td class="num">−19,104</td></tr>
-              <tr><td>Non-positive quantity (returns/adjustments)</td><td class="num">−3,393</td></tr>
-              <tr><td>Non-positive price</td><td class="num">−2,625</td></tr>
-              <tr><td>Non-product codes (postage, fees, manual)</td><td class="num">−4,588</td></tr>
-              <tr><td>Missing customer ID</td><td class="num">−226,637</td></tr>
+              <tr><td>Exact duplicate rows removed</td><td class="num">-34,335</td></tr>
+              <tr><td>Purchases later reversed by cancellation (exact match)</td><td class="num">-4,938</td></tr>
+              <tr><td>Cancellation rows (invoice starts with 'C')</td><td class="num">-19,104</td></tr>
+              <tr><td>Non-positive quantity (returns/adjustments)</td><td class="num">-3,393</td></tr>
+              <tr><td>Non-positive price</td><td class="num">-2,625</td></tr>
+              <tr><td>Non-product codes (postage, fees, manual)</td><td class="num">-4,588</td></tr>
+              <tr><td>Missing customer ID</td><td class="num">-226,637</td></tr>
               <tr><td><strong>Clean rows loaded to SQLite</strong></td><td class="num"><strong>771,751</strong></td></tr>
             </tbody>
           </table>
         </div>
 
-        <h4>RFM Customer Segmentation (SQL Window Functions)</h4>
+        <h4>Customer segments, scored with SQL window functions</h4>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead><tr><th>Segment</th><th class="num">Customers</th><th class="num">% Cust.</th><th class="num">Revenue</th><th class="num">% Rev.</th><th class="num">Avg Recency</th></tr></thead>
+            <thead><tr><th>Segment</th><th class="num">Customers</th><th class="num">Share of customers</th><th class="num">Revenue</th><th class="num">Share of revenue</th><th class="num">Average days since last order</th></tr></thead>
             <tbody>
               <tr><td><strong>Champions</strong></td><td class="num">1,472</td><td class="num">25.2%</td><td class="num">£11.71M</td><td class="num">70.7%</td><td class="num">19 days</td></tr>
               <tr><td>Loyal Customers</td><td class="num">1,217</td><td class="num">20.8%</td><td class="num">£2.41M</td><td class="num">14.6%</td><td class="num">78 days</td></tr>
               <tr><td>At Risk</td><td class="num">814</td><td class="num">13.9%</td><td class="num">£1.58M</td><td class="num">9.6%</td><td class="num">367 days</td></tr>
               <tr><td>Needs Attention</td><td class="num">1,004</td><td class="num">17.2%</td><td class="num">£0.38M</td><td class="num">2.3%</td><td class="num">237 days</td></tr>
               <tr><td>Lost</td><td class="num">895</td><td class="num">15.3%</td><td class="num">£0.31M</td><td class="num">1.8%</td><td class="num">554 days</td></tr>
-              <tr><td>New / Promising</td><td class="num">437</td><td class="num">7.5%</td><td class="num">£0.17M</td><td class="num">1.0%</td><td class="num">27 days</td></tr>
+              <tr><td>New or promising</td><td class="num">437</td><td class="num">7.5%</td><td class="num">£0.17M</td><td class="num">1.0%</td><td class="num">27 days</td></tr>
             </tbody>
           </table>
         </div>
 
         <h4>Key Findings</h4>
         <ul>
-          <li><strong>Seasonality &amp; flat YoY growth:</strong> Revenue peaks every November (~£1.13M, 1.7× average month); YoY full-year revenue dipped −2.2% (£8.20M → £8.02M).</li>
-          <li><strong>Pareto concentration:</strong> Top 21.9% of products (1,010 of 4,611) drive 80% of revenue; 696 SKUs earned under £100.</li>
-          <li><strong>B2B wholesale pattern:</strong> 79% of orders arrive weekdays 10am–4pm, peaking Thursdays with Saturday nearly empty. International buyers spend ~2× more per customer (£5,339 vs £2,595).</li>
-          <li><strong>Retention cliff:</strong> ~20% of new customers return in month 1; ~17% remain active at month 12.</li>
+          <li><strong>Sales peak in November:</strong> November revenue is about £1.13M, which is 1.7 times an average month. Full-year revenue fell by 2.2%, from £8.20M to £8.02M.</li>
+          <li><strong>A few products matter most:</strong> 1,010 of 4,611 products (21.9%) bring in 80% of revenue, while 696 products earned less than £100 each.</li>
+          <li><strong>Buyers behave like businesses:</strong> 79% of orders arrive on weekdays between 10am and 4pm. Thursday is the busiest day and Saturday is almost empty. International customers spend about twice as much each (£5,339 compared with £2,595).</li>
+          <li><strong>Most new customers do not return:</strong> About 20% of new customers buy again in the first month, and about 17% are active in month 12.</li>
         </ul>
 
         <h4>5 Business Recommendations</h4>
         <ol>
-          <li><strong>Win back At Risk buyers:</strong> Target 814 dormant accounts with a personalised offer — 10% reactivation adds ~<strong>£79K/year</strong>.</li>
-          <li><strong>Fix the first 30 days:</strong> Trigger a second-order incentive within 30 days of purchase to lift ~20% month-1 retention.</li>
-          <li><strong>Protect Champions:</strong> Launch early Q4 stock access and account support for the 1,472 buyers generating 70.7% of revenue.</li>
-          <li><strong>Plan Q4 from September:</strong> Focus stock and marketing on the top 20% Pareto SKUs and audit the long tail under £100.</li>
+          <li><strong>Win back At Risk buyers:</strong> Send a personalised offer to the 814 at-risk customers. If 10% return, revenue rises by about <strong>£79,000 a year</strong>.</li>
+          <li><strong>Fix the first 30 days:</strong> Offer an incentive for a second order within 30 days, because only about 20% of new customers return in the first month.</li>
+          <li><strong>Protect Champions:</strong> Give the 1,472 customers who generate 70.7% of revenue early access to stock and dedicated support in the last quarter.</li>
+          <li><strong>Plan the last quarter from September:</strong> Focus stock and marketing on the best-selling 20% of products, and review products that earn less than £100.</li>
           <li><strong>Time campaigns for wholesale hours:</strong> Schedule outreach on weekday mornings and grow high-value international accounts (EIRE, Netherlands).</li>
         </ol>
       `
     },
     hr: {
-      eyebrow: 'Case Study · SQL · Python · Excel',
+      eyebrow: 'Case study: SQL, Python, Excel',
       title: 'HR Attrition Analysis: Why Employees Leave',
       repo: 'https://github.com/VATSAL10022/hr-attrition-analysis',
       html: `
         <h4>Dataset Overview</h4>
         <p>1,470 employee records with 237 departures (<strong>16.1% overall attrition</strong>), average monthly income of $6,503, and average tenure of 7.0 years. Analysed with 9 standalone SQL queries, Python cleaning scripts, and an Excel pivot workbook with risk lookup.</p>
 
-        <h4>High-Risk Segment vs. Rest of Workforce</h4>
+        <h4>The highest-risk group compared with everyone else</h4>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead><tr><th>Group</th><th class="num">Employees</th><th class="num">% Staff</th><th class="num">Left</th><th class="num">Attrition %</th><th class="num">% of Leavers</th></tr></thead>
+            <thead><tr><th>Group</th><th class="num">Employees</th><th class="num">Share of staff</th><th class="num">Left</th><th class="num">Attrition %</th><th class="num">Share of leavers</th></tr></thead>
             <tbody>
-              <tr><td><strong>Entry level (L1) + Overtime</strong></td><td class="num">156</td><td class="num">10.6%</td><td class="num">82</td><td class="num"><strong>52.6%</strong></td><td class="num"><strong>34.6%</strong></td></tr>
+              <tr><td><strong>Entry level with overtime</strong></td><td class="num">156</td><td class="num">10.6%</td><td class="num">82</td><td class="num"><strong>52.6%</strong></td><td class="num"><strong>34.6%</strong></td></tr>
               <tr><td>Everyone else</td><td class="num">1,314</td><td class="num">89.4%</td><td class="num">155</td><td class="num">11.8%</td><td class="num">65.4%</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h4>Department &amp; Role Breakdown</h4>
+        <h4>Results by job role</h4>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead><tr><th>Role / Factor</th><th class="num">Employees</th><th class="num">Attrition %</th><th class="num">Avg Monthly Pay</th></tr></thead>
+            <thead><tr><th>Job role</th><th class="num">Employees</th><th class="num">Attrition %</th><th class="num">Average monthly pay</th></tr></thead>
             <tbody>
               <tr><td>Sales Representative</td><td class="num">83</td><td class="num">39.8%</td><td class="num">$2,626</td></tr>
               <tr><td>Laboratory Technician</td><td class="num">259</td><td class="num">23.9%</td><td class="num">$3,237</td></tr>
@@ -326,28 +354,28 @@
 
         <h4>Additional Key Findings</h4>
         <ul>
-          <li><strong>Manager stability matters:</strong> Employees with a new manager (&lt;1 year) show <strong>32.3% attrition</strong> vs 11.2% with 4+ years under the same manager.</li>
-          <li><strong>Compensation gap:</strong> Lowest income quartile ($1,009–$2,911) leaves at <strong>29.3%</strong> — nearly 3× the rate of High ($4,930–$8,376, 10.6%) and Very High (10.3%) bands.</li>
-          <li><strong>Department totals:</strong> Sales has the highest rate (20.6%, 92/446); R&amp;D contributes the most leavers by headcount (133 of 237, 56.1%).</li>
+          <li><strong>Manager stability matters:</strong> Attrition is <strong>32.3%</strong> among employees who have had their manager for less than a year, and 11.2% among those who have had the same manager for four years or more.</li>
+          <li><strong>Compensation gap:</strong> Attrition is <strong>29.3%</strong> in the lowest pay band ($1,009 to $2,911). That is nearly three times the rate in the two highest bands (10.6% and 10.3%).</li>
+          <li><strong>Department totals:</strong> Sales has the highest rate at 20.6% (92 of 446). Research and Development has the most leavers in total, with 133 of 237 (56.1%).</li>
         </ul>
 
         <h4>Recommended Focus</h4>
         <ol>
-          <li>Cap or rebalance overtime specifically for Job Level 1 roles — that single cohort drives over a third of total exits.</li>
+          <li>Cap or rebalance overtime specifically for entry-level roles, because this one group accounts for more than a third of all leavers.</li>
           <li>Review entry-level compensation and onboarding for Sales Representatives and Lab Technicians.</li>
-          <li>Pair employees transitioning to new managers (&lt;1 yr tenure) with structured check-ins and mentoring.</li>
+          <li>Pair employees transitioning to new managers with structured check-ins and mentoring.</li>
         </ol>
       `
     },
     fakenews: {
-      eyebrow: 'Case Study · Data Science · NLP · scikit-learn',
-      title: 'Misinformation Classification & Explainable NLP',
+      eyebrow: 'Case study: Python, scikit-learn, NLTK',
+      title: 'Fake News Detection',
       repo: 'https://github.com/VATSAL10022/Fake-News-Detection-Application',
       html: `
-        <h4>Model Comparison (Held-Out Test Set, n = 5,200)</h4>
+        <h4>Model Comparison (Held-Out Test Set, 5,200 articles)</h4>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead><tr><th>Model</th><th class="num">Train Acc.</th><th class="num">Test Acc.</th><th class="num">F1 (Unreliable)</th></tr></thead>
+            <thead><tr><th>Model</th><th class="num">Training accuracy</th><th class="num">Test accuracy</th><th class="num">F1 score, unreliable class</th></tr></thead>
             <tbody>
               <tr><td><strong>Logistic Regression</strong> (selected)</td><td class="num">1.000</td><td class="num"><strong>0.981</strong></td><td class="num"><strong>0.981</strong></td></tr>
               <tr><td>Multinomial Naive Bayes</td><td class="num">0.911</td><td class="num">0.822</td><td class="num">0.784</td></tr>
@@ -366,17 +394,17 @@
           </table>
         </div>
 
-        <h4>Modeling Pipeline &amp; Explainability</h4>
+        <h4>How the model works</h4>
         <ul>
           <li>Combined title, author, and body text; reused one NLTK preprocessing function (stop-word removal, lemmatisation) across training and inference for consistency.</li>
-          <li>Applied a stratified 75/25 split <em>before</em> fitting TF-IDF (unigrams + bigrams) to prevent train/test data leakage.</li>
-          <li>Quantified term-level drivers via <code>TF-IDF weight × model coefficient</code> so every prediction can be audited and sanity-checked.</li>
+          <li>Applied a stratified 75/25 split <em>before</em> fitting TF-IDF (single words and word pairs) to prevent train/test data leakage.</li>
+          <li>Quantified term-level drivers via <code>TF-IDF weight * model coefficient</code> so every prediction can be audited and sanity-checked.</li>
           <li>Serialized the end-to-end scikit-learn pipeline with <code>joblib</code> for reproducible scoring and lightweight interactive inspection.</li>
         </ul>
 
-        <h4>Honest Limitations &amp; Next Steps</h4>
+        <h4>Limitations and next steps</h4>
         <ul>
-          <li>Training accuracy is 100%, indicating a tight fit to the ~2016 US news dataset — cross-source testing on newer articles is required before real-world use.</li>
+          <li>Training accuracy is 100%, indicating a tight fit to the US news dataset from around 2016. Testing on newer articles from other sources is needed before real-world use.</li>
           <li>Next steps: cross-validated tuning of regularization <code>C</code> and n-gram ranges, plus benchmarking a transformer baseline (DistilBERT).</li>
         </ul>
       `

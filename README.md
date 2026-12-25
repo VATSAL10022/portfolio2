@@ -1,16 +1,16 @@
-# Vatsal Srivastava: Data & Analytics Portfolio
+# Vatsal Srivastava: Data Analytics Portfolio
 
 Personal portfolio site: https://vatsal10022.github.io/portfolio2/
 
 ## Featured projects
 
-- **[Retail Sales & Customer Analysis](https://github.com/VATSAL10022/retail-sales-customer-analysis)**: Python, SQL, Power BI
+- **[Retail Sales and Customer Analysis](https://github.com/VATSAL10022/retail-sales-customer-analysis)**: Python, SQL, Power BI
 - **[HR Attrition Analysis](https://github.com/VATSAL10022/hr-attrition-analysis)**: SQL, Python, Excel
-- **[Misinformation Classification](https://github.com/VATSAL10022/Fake-News-Detection-Application)**: Python, scikit-learn, NLTK
+- **[Fake News Detection](https://github.com/VATSAL10022/Fake-News-Detection-Application)**: Python, scikit-learn, NLTK
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/vatsal-srivastava-a31bb821a/) · [Email](mailto:vatsal10022@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/vatsal-srivastava-a31bb821a/) and [Email](mailto:vatsal10022@gmail.com)
 
 ## Run locally
 

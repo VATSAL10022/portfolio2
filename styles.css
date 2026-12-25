@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Vatsal Srivastava — Data Analyst Portfolio (v2)
-   Warm editorial cream & deep forest teal design system
+   Vatsal Srivastava: Data Analyst Portfolio (v2)
+   Warm cream, charcoal, and gold
    ========================================================================== */
 
 :root {
@@ -8,8 +8,8 @@
   --paper: #f6f3ec;
   --paper-2: #ede8dc;
   --card: #fbf9f4;
-  --screen: #0f2a28;
-  --screen-2: #163936;
+  --screen: #14171e;
+  --screen-2: #20242e;
 
   /* Ink (WCAG AA checked against #f6f3ec & #fbf9f4) */
   --ink: #181c1a;        /* ~15.4:1 */
@@ -17,20 +17,20 @@
   --ink-3: #57605b;      /* ~5.8:1  */
 
   /* Brand & Accents */
-  --accent: #123c3a;
-  --accent-hover: #0d2e2c;
-  --accent-2: #1d645f;
-  --accent-soft: #e3eeeb;
-  --mint: #89dac2;
+  --accent: #1b1e26;
+  --accent-hover: #2b303c;
+  --accent-2: #7a590c;
+  --accent-soft: #f5e9c9;
+  --gold: #dfb553;
   --amber: #9c5b1e;
   --amber-soft: #f5ebe0;
 
   /* Borders & Shadows */
   --rule: #d8d1c2;
   --rule-strong: #c2b9a7;
-  --shadow-sm: 0 2px 10px rgba(18, 60, 58, 0.05);
-  --shadow-md: 0 12px 32px rgba(18, 60, 58, 0.09);
-  --shadow-lg: 0 24px 60px rgba(15, 42, 40, 0.14);
+  --shadow-sm: 0 2px 10px rgba(20, 23, 30, 0.05);
+  --shadow-md: 0 12px 32px rgba(20, 23, 30, 0.09);
+  --shadow-lg: 0 24px 60px rgba(20, 23, 30, 0.14);
 
   /* Typography */
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
@@ -62,7 +62,7 @@ body {
   line-height: 1.62;
   color: var(--ink);
   background:
-    radial-gradient(900px 520px at 92% 4%, rgba(31, 107, 102, 0.07), transparent 65%),
+    radial-gradient(900px 520px at 92% 4%, rgba(223, 181, 83, 0.07), transparent 65%),
     radial-gradient(700px 440px at 6% 18%, rgba(156, 91, 30, 0.045), transparent 65%),
     var(--paper);
   -webkit-font-smoothing: antialiased;
@@ -133,7 +133,7 @@ button {
   left: 0;
   height: 3px;
   width: 0;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--mint));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--gold));
   z-index: 120;
   pointer-events: none;
 }
@@ -282,13 +282,13 @@ button {
   background: var(--accent);
   color: var(--paper);
   border: 1px solid var(--accent);
-  box-shadow: 0 4px 14px rgba(18, 60, 58, 0.16);
+  box-shadow: 0 4px 14px rgba(20, 23, 30, 0.16);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-  box-shadow: 0 6px 18px rgba(18, 60, 58, 0.22);
+  box-shadow: 0 6px 18px rgba(20, 23, 30, 0.22);
 }
 
 .btn-secondary {
@@ -492,7 +492,7 @@ button {
   background: var(--accent-soft);
 }
 
-/* Hero Visual Showcase (Real Power BI Dashboard Preview — zero overlapping pills) */
+/* Hero Visual Showcase (Real Power BI Dashboard Preview: zero overlapping pills) */
 .hero-showcase {
   background: var(--card);
   border: 1px solid var(--rule);
@@ -504,7 +504,7 @@ button {
 
 .hero-showcase:hover {
   transform: translateY(-2px);
-  box-shadow: 0 28px 66px rgba(15, 42, 40, 0.17);
+  box-shadow: 0 28px 66px rgba(20, 23, 30, 0.17);
 }
 
 .showcase-bar {
@@ -577,7 +577,7 @@ button {
   gap: 6px;
   padding: 6px 10px;
   border-radius: 7px;
-  background: rgba(15, 42, 40, 0.88);
+  background: rgba(20, 23, 30, 0.88);
   color: #f6f3ec;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -604,7 +604,7 @@ button {
   overflow-x: auto;
 }
 
-.showcase-sql .kw { color: var(--mint); font-weight: 500; }
+.showcase-sql .kw { color: var(--gold); font-weight: 500; }
 .showcase-sql .fn { color: #f2cf84; }
 .showcase-sql .cm { color: #90aba6; }
 
@@ -695,7 +695,7 @@ button {
 }
 
 .ribbon-track .sep {
-  color: var(--mint);
+  color: var(--gold);
   font-size: 10px;
 }
 
@@ -852,7 +852,7 @@ button {
 }
 
 .media-tab:hover {
-  background: rgba(18, 60, 58, 0.08);
+  background: rgba(20, 23, 30, 0.08);
   color: var(--accent);
 }
 
@@ -1002,10 +1002,11 @@ button {
 .project-bullets li::before {
   content: "";
   position: absolute;
-  left: 0;
+  left: 2px;
   top: 9px;
-  width: 6px;
-  height: 1.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
   background: var(--accent-2);
 }
 
@@ -1027,7 +1028,7 @@ button {
 
 .tag-core {
   background: var(--accent-soft);
-  border-color: rgba(29, 100, 95, 0.28);
+  border-color: rgba(122, 89, 12, 0.28);
   color: var(--accent);
   font-weight: 500;
 }
@@ -1068,7 +1069,7 @@ button {
 .waveform-bars span {
   width: 5px;
   border-radius: 99px;
-  background: var(--mint);
+  background: var(--gold);
   opacity: 0.85;
   animation: pulseBar 1.8s ease-in-out infinite;
 }
@@ -1102,11 +1103,11 @@ button {
 .lang-pills span {
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(137, 218, 194, 0.14);
-  border: 1px solid rgba(137, 218, 194, 0.3);
+  background: rgba(223, 181, 83, 0.14);
+  border: 1px solid rgba(223, 181, 83, 0.3);
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--mint);
+  color: var(--gold);
 }
 
 .compact-note {
@@ -1187,8 +1188,9 @@ button {
   position: absolute;
   left: 0;
   top: 10px;
-  width: 6px;
-  height: 1.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
   background: var(--accent-2);
 }
 
@@ -1204,7 +1206,7 @@ button {
   padding: 5px 10px;
   border-radius: 6px;
   background: var(--accent-soft);
-  border: 1px solid rgba(29, 100, 95, 0.24);
+  border: 1px solid rgba(122, 89, 12, 0.24);
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
@@ -1230,14 +1232,14 @@ button {
   padding: 9px 12px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(137, 218, 194, 0.22);
+  border: 1px solid rgba(223, 181, 83, 0.22);
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: #e4f0ed;
 }
 
 .etl-step-num {
-  color: var(--mint);
+  color: var(--gold);
   font-weight: 500;
   flex-shrink: 0;
 }
@@ -1246,7 +1248,7 @@ button {
   text-align: center;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: rgba(137, 218, 194, 0.72);
+  color: rgba(223, 181, 83, 0.72);
   line-height: 1;
 }
 
@@ -1451,7 +1453,7 @@ button {
 
 .certs-list li.featured {
   background: var(--accent-soft);
-  border-color: rgba(29, 100, 95, 0.28);
+  border-color: rgba(122, 89, 12, 0.28);
   font-weight: 500;
 }
 
@@ -1480,7 +1482,7 @@ button {
 }
 
 .contact-section .sec-num {
-  color: var(--mint);
+  color: var(--gold);
 }
 
 .contact-section h2 {
@@ -1496,7 +1498,7 @@ button {
 .contact-section h2 em {
   font-style: italic;
   font-weight: 400;
-  color: var(--mint);
+  color: var(--gold);
 }
 
 .contact-lead {
@@ -1532,17 +1534,17 @@ button {
 
 .btn-outline-light:hover {
   background: rgba(255, 255, 255, 0.14);
-  border-color: var(--mint);
+  border-color: var(--gold);
   color: #fff;
 }
 
 .btn-outline-light.copied {
-  border-color: var(--mint);
-  color: var(--mint);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .site-footer {
-  background: #0a1e1d;
+  background: #0e1016;
   color: rgba(246, 243, 236, 0.7);
   padding: 20px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1559,7 +1561,7 @@ button {
 }
 
 .footer-inner a:hover {
-  color: var(--mint);
+  color: var(--gold);
 }
 
 /* ==========================================================================
@@ -1782,7 +1784,7 @@ button {
   border-radius: 10px;
   background: var(--screen);
   color: var(--paper);
-  border: 1px solid rgba(137, 218, 194, 0.35);
+  border: 1px solid rgba(223, 181, 83, 0.35);
   box-shadow: var(--shadow-lg);
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -1914,10 +1916,158 @@ button {
   }
 }
 
+/* ==========================================================================
+   Role colors: gold = analytics, blue = data science, teal = engineering and operations
+   ========================================================================== */
+.c-bi { --c: #7a590c; --c-soft: #f7ebca; --c-line: #dfbf6e; --c-bar: #c08f1f; }
+.c-ds { --c: #33487f; --c-soft: #e4e9f5; --c-line: #a9b7da; --c-bar: #33487f; }
+.c-de { --c: #1b5e58; --c-soft: #dcedea; --c-line: #97c5be; --c-bar: #1b5e58; }
+
+.role-pill[class*="c-"],
+[class*="c-"] .badge-flagship,
+[class*="c-"] .badge-progress,
+[class*="c-"] .tag-core {
+  background: var(--c-soft);
+  border-color: var(--c-line);
+  color: var(--c);
+}
+
+.filter-btn[class*="c-"]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.filter-btn[class*="c-"][aria-pressed="true"] { background: var(--c); }
+.filter-btn[class*="c-"][aria-pressed="true"]::before { background: var(--c-line); }
+
+.project-card .media-tab[aria-selected="true"] { background: var(--c); }
+.project-card .metric-val { color: var(--c); }
+.project-card .project-bullets li::before { background: var(--c); }
+.project-card:hover { border-color: var(--c-line); }
+
+.skill-card[class*="c-"] .skill-icon { background: var(--c-soft); color: var(--c); }
+
+/* Evidence bars */
+.evidence { margin: 0 0 18px; }
+.evidence figcaption {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.ev-row {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.ev-track { height: 12px; border-radius: 3px; background: var(--paper-2); overflow: hidden; }
+.ev-fill {
+  display: block;
+  width: var(--v);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--c-line);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.is-main .ev-fill { background: var(--c-bar); transition-delay: 0.18s; }
+.ev-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+.evidence.wait .ev-fill { transform: scaleX(0); }
+
+/* Hero query writes itself once, line by line */
+.sql-line { display: block; animation: sqlWrite 0.9s steps(36, end) both; }
+.sql-line:nth-child(1) { animation-delay: 0.35s; }
+.sql-line:nth-child(2) { animation-delay: 1.2s; }
+.sql-line:nth-child(3) { animation-delay: 2.1s; }
+@keyframes sqlWrite {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* ETL: a batch moves through the four stages */
+.etl-step-num { color: #f2bd74; }
+.etl-step { border-color: rgba(242, 189, 116, 0.24); }
+.etl-arrow { color: rgba(242, 189, 116, 0.7); }
+.etl-panel.running .etl-step { animation: etlStage 6s ease-in-out infinite; }
+.etl-panel.running .etl-arrow { animation: etlPass 6s ease-in-out infinite; }
+.etl-panel.running > :nth-child(2) { animation-delay: 0.75s; }
+.etl-panel.running > :nth-child(3) { animation-delay: 1.3s; }
+.etl-panel.running > :nth-child(4) { animation-delay: 2.05s; }
+.etl-panel.running > :nth-child(5) { animation-delay: 2.6s; }
+.etl-panel.running > :nth-child(6) { animation-delay: 3.35s; }
+.etl-panel.running > :nth-child(7) { animation-delay: 3.9s; }
+@keyframes etlStage {
+  0%, 24%, 100% { background: rgba(255, 255, 255, 0.06); border-color: rgba(242, 189, 116, 0.24); }
+  6%, 14% { background: rgba(242, 189, 116, 0.26); border-color: #f2bd74; }
+}
+@keyframes etlPass {
+  0%, 18%, 100% { transform: translateY(0); color: rgba(242, 189, 116, 0.7); }
+  8% { transform: translateY(4px); color: #ffe0b0; }
+}
+
+@media (max-width: 780px) {
+  .ev-row { grid-template-columns: 118px minmax(0, 1fr) 44px; gap: 8px; }
+}
+
+.hero-eyebrow::before { display: none; }
+.hero-eyebrow, .sec-num, .badge, .skills-tier-label, .certs-group-label, .edu-card h3 { text-transform: none; letter-spacing: 0; }
+
+/* Dark header and hero with gold accents */
+.site-nav { background: rgba(20, 23, 30, 0.96); border-bottom-color: rgba(223, 181, 83, 0.28); }
+.brand, .nav-links a:hover, .nav-links a.active { color: #f8f4ea; }
+.nav-links a { color: #c9cbd1; }
+.nav-links a::after { background: var(--gold); }
+.site-nav .brand-mark, .site-nav .btn-primary, .hero-cta-row .btn-primary, .contact-section .btn-light {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #14171e;
+}
+.site-nav .btn-primary:hover, .hero-cta-row .btn-primary:hover, .contact-section .btn-light:hover { background: #ecc870; border-color: #ecc870; }
+.menu-toggle { background: transparent; border-color: rgba(223, 181, 83, 0.5); color: #f8f4ea; }
+
+.hero { background: var(--screen); }
+.hero h1, .hero-lead strong, .facts dd { color: #f8f4ea; }
+.hero h1 em, .hero-eyebrow { color: var(--gold); }
+.hero-lead { color: #c9cbd1; }
+.hero .facts { border-top-color: rgba(255, 255, 255, 0.14); }
+.facts dt { color: #a3a7b1; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+.hero .role-pill[class*="c-"] { background: transparent; border-color: var(--c-line); color: var(--c-line); }
+.hero-cta-row .btn-secondary { background: transparent; border-color: rgba(255, 255, 255, 0.28); color: #f8f4ea; }
+.hero-cta-row .btn-secondary:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--gold); color: #f8f4ea; }
+.hero .copy-inline { color: #c9cbd1; }
+.hero .copy-inline:hover, .hero .copy-inline.copied { background: rgba(255, 255, 255, 0.08); color: var(--gold); }
+.hero :focus-visible, .site-nav :focus-visible { outline-color: var(--gold); }
+
+.stack-ribbon { background: var(--gold); }
+.ribbon-track { color: #14171e; font-weight: 500; }
+.ribbon-track .sep { color: rgba(20, 23, 30, 0.5); }
+
+/* Evidence sits directly under the screenshot */
+.project-media { background: var(--card); }
+.media-stage { flex: none; min-height: 0; }
+.project-media .evidence { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 24px; }
+.project-media .evidence figcaption { margin-bottom: 12px; font-size: 15px; }
+.project-media .ev-row { grid-template-columns: 160px minmax(0, 1fr) 54px; padding: 5px 0; font-size: 14px; }
+.project-media .ev-track { height: 20px; }
+@media (max-width: 780px) {
+  .project-media .evidence { padding: 20px 16px; }
+  .project-media .ev-row { grid-template-columns: 136px minmax(0, 1fr) 48px; font-size: 13px; }
+  .project-media .ev-track { height: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
