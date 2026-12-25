@@ -18,14 +18,14 @@
   <meta name="twitter:image" content="https://vatsal10022.github.io/portfolio2/assets/og-image.png" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314171e'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23dfb553'%3EVS%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1122'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23f0c35a'%3EVS%3C/text%3E%3C/svg%3E" />
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -83,7 +83,7 @@
           <p class="hero-eyebrow">Fresher based in Bengaluru, available immediately</p>
           <h1>I turn raw data <br />into <em>clear decisions.</em></h1>
           <p class="hero-lead">
-            I am a 2025 Computer Science graduate from <strong>VIT</strong>. I work with <strong>SQL, Python, Power BI, Excel, and Tableau</strong> to clean messy data, find what is driving the numbers, and build reports that people can trust.
+            I build analysis that holds up when people question it. The data cleaning is documented, the logic can be checked, and every dashboard leads to a decision. I work in <strong>SQL, Python, Power BI, Excel, and Tableau</strong>, and I graduated in Computer Science from <strong>VIT</strong> in 2025.
           </p>
 
           <div class="role-strip" aria-label="Target job roles">
@@ -129,7 +129,7 @@
             <span class="showcase-tag">Power BI</span>
           </div>
           <button type="button" class="showcase-img-btn" data-lightbox-src="assets/retail_01_sales_overview.png" data-lightbox-caption="Sales overview page of the retail Power BI dashboard" aria-label="Expand Power BI Sales Overview dashboard screenshot">
-            <img src="assets/retail_01_sales_overview.png" alt="Power BI Sales Overview dashboard showing £16.56M total revenue, 36K orders, 6K customers, £454.83 average order value, monthly revenue trend, top 5 countries, and top 10 products" width="1437" height="745" />
+            <img data-gif="assets/retail_tour.gif" src="assets/retail_01_sales_overview.png" alt="Power BI Sales Overview dashboard showing £16.56M total revenue, 36K orders, 6K customers, £454.83 average order value, monthly revenue trend, top 5 countries, and top 10 products" width="1437" height="745" />
             <span class="zoom-hint">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
               Inspect dashboard
@@ -210,7 +210,7 @@
           <div>
             <p class="sec-num">Selected work</p>
             <h2>Projects built for <em>business and data teams</em></h2>
-            <p class="sec-desc">These projects cover data cleaning, dashboards, models, and pipelines. The colors show which type of role each project fits. Click any image to see it in full screen.</p>
+            <p class="sec-desc">Each project starts with a business question and ends with something a team can act on. The colors show which type of role each one fits.</p>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter projects by role area">
@@ -227,6 +227,10 @@
             <div class="project-media" data-gallery="retail">
               <div class="media-tabs" role="tablist" aria-label="Retail Power BI dashboard pages">
                 <button type="button" class="media-tab" role="tab" aria-selected="true"
+                  data-img="assets/retail_cleaning.png" data-gif="assets/retail_cleaning.gif"
+                  data-alt="Chart of rows left after each cleaning step, from 1,067,371 raw rows to 771,751 clean rows"
+                  data-caption="Rows left after each cleaning step">Data cleaning</button>
+                <button type="button" class="media-tab" role="tab" aria-selected="false"
                   data-img="assets/retail_01_sales_overview.png"
                   data-alt="Power BI Sales Overview showing £16.56M revenue, 36K orders, 6K customers, £454.83 average order value, monthly revenue line, top 5 countries, and top 10 products"
                   data-caption="Sales overview, December 2009 to November 2011">Sales overview</button>
@@ -240,14 +244,14 @@
                   data-caption="Customer retention by month and busiest buying hours">Retention</button>
               </div>
               <button type="button" class="media-stage" data-open-gallery="retail" aria-label="Open Retail Sales Power BI dashboard gallery full screen">
-                <img src="assets/retail_01_sales_overview.png" alt="Power BI Sales Overview showing £16.56M revenue, 36K orders, 6K customers, £454.83 average order value, monthly revenue line, top 5 countries, and top 10 products" loading="lazy" />
+                <img data-gif="assets/retail_cleaning.gif" src="assets/retail_cleaning.png" alt="Chart of rows left after each cleaning step, from 1,067,371 raw rows to 771,751 clean rows" loading="lazy" />
                 <span class="zoom-hint">
                   <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                   View full screen
                 </span>
               </button>
               <div class="media-caption">
-                <span class="caption-text">Sales overview, December 2009 to November 2011</span>
+                <span class="caption-text">Rows left after each cleaning step</span>
                 <span>UCI Online Retail II</span>
               </div>
               <figure class="evidence">
@@ -265,8 +269,8 @@
                 </div>
                 <h3>Retail Sales and Customer Analysis</h3>
                 <p class="project-summary">
-                  I analysed 1.07 million transactions from a UK online gift retailer to understand when sales peak, which products and customers bring in the most revenue, and who is likely to stop buying.
-                </p>
+            A UK online gift retailer had 1.07 million transactions and no clear view of who was driving revenue. I took the raw data through cleaning, SQL analysis, and customer segmentation to a dashboard that management can use.
+          </p>
 
                 <div class="metrics-row">
                   <div>
@@ -283,10 +287,12 @@
                   </div>
                 </div>
 
+                <p class="decision"><strong>Why I removed 226,637 rows</strong> They had no customer ID, so they could not be linked to a buyer. Keeping them would have made the customer segments unreliable.</p>
+
                 <ul class="project-bullets">
-                  <li>I cleaned 1,067,371 raw rows in Pandas and recorded every step in a data quality report.</li>
+                  <li>I cleaned 1,067,371 rows in Pandas and recorded the effect of every rule in a data quality report.</li>
                   <li>I answered nine business questions in SQL using window functions and retention analysis.</li>
-                  <li>I built a three-page Power BI dashboard with five recommendations. One of them is a win-back campaign worth about £79,000 a year if 10% of at-risk customers return.</li>
+                  <li>I turned the findings into five recommendations. Winning back 10% of at-risk customers would add about £79,000 a year.</li>
                 </ul>
               </div>
 
@@ -316,7 +322,7 @@
             <div class="project-media" data-gallery="hr">
               <div class="media-tabs" role="tablist" aria-label="HR attrition charts and Excel workbook">
                 <button type="button" class="media-tab" role="tab" aria-selected="true"
-                  data-img="assets/hr_attrition_by_role.png"
+                  data-img="assets/hr_attrition_by_role.png" data-gif="assets/hr_attrition_by_role.gif"
                   data-alt="Bar chart of attrition by job role. Sales representatives are highest at 39.8% and research directors are lowest at 2.5%. The company average is 16.1%."
                   data-caption="Attrition by job role, based on the Excel workbook">Job role</button>
                 <button type="button" class="media-tab" role="tab" aria-selected="false"
@@ -333,7 +339,7 @@
                   data-caption="Summary and employee risk lookup in the Excel workbook">Risk lookup</button>
               </div>
               <button type="button" class="media-stage" data-open-gallery="hr" aria-label="Open HR attrition charts full screen">
-                <img src="assets/hr_attrition_by_role.png" alt="Bar chart of attrition by job role. Sales representatives are highest at 39.8% and research directors are lowest at 2.5%. The company average is 16.1%." loading="lazy" />
+                <img data-gif="assets/hr_attrition_by_role.gif" src="assets/hr_attrition_by_role.png" alt="Bar chart of attrition by job role. Sales representatives are highest at 39.8% and research directors are lowest at 2.5%. The company average is 16.1%." loading="lazy" />
                 <span class="zoom-hint">
                   <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                   View full screen
@@ -358,8 +364,8 @@
                 </div>
                 <h3>HR Attrition Analysis: Why Employees Leave</h3>
                 <p class="project-summary">
-                  I studied 1,470 employee records to find out why 16.1% of staff had left. I used Python to prepare the data, SQL to analyse it, and Excel to present the results.
-                </p>
+            One in six employees had left. I looked for the specific group behind that number, because an average does not tell a team where to act.
+          </p>
 
                 <div class="metrics-row">
                   <div>
@@ -376,10 +382,12 @@
                   </div>
                 </div>
 
+                <p class="decision"><strong>Why I looked at two factors together</strong> Entry-level staff leave at 26.3% and staff on overtime leave at 30.5%. Together, the rate rises to 52.6%, which neither view shows alone.</p>
+
                 <ul class="project-bullets">
-                  <li>I found that entry-level staff who work overtime are the highest-risk group. They are 10.6% of employees but <strong>34.6% of everyone who left</strong>.</li>
+                  <li>I found that this group is 10.6% of employees but <strong>34.6% of everyone who left</strong>.</li>
                   <li>I wrote nine SQL queries covering department, job role, pay, tenure, satisfaction, and changes of manager.</li>
-                  <li>I built an Excel workbook with pivot tables and an employee risk lookup that non-technical readers can use.</li>
+                  <li>I built an Excel workbook with pivot tables and an employee risk lookup, so HR can use the results without writing code.</li>
                 </ul>
               </div>
 
@@ -442,8 +450,8 @@
                 </div>
                 <h3>Fake News Detection</h3>
                 <p class="project-summary">
-                  I trained a model on 20,800 labelled news articles to tell reliable articles from unreliable ones. It also shows which words influenced each prediction.
-                </p>
+            I trained a classifier on 20,800 labelled articles to separate reliable news from unreliable news, and made it show the words behind every prediction.
+          </p>
 
                 <div class="metrics-row">
                   <div>
@@ -460,10 +468,12 @@
                   </div>
                 </div>
 
+                <p class="decision"><strong>Why I split the data first</strong> Building text features before the split would let the model learn from the test articles. Splitting first keeps the accuracy score honest.</p>
+
                 <ul class="project-bullets">
-                  <li>I split the data before building the text features, so the test articles stayed unseen during training.</li>
-                  <li>I compared Logistic Regression, which reached 98.1% accuracy, with Naive Bayes, which reached 82.2%.</li>
-                  <li>I showed the words behind each prediction and wrote down the limits of the dataset.</li>
+                  <li>I chose Logistic Regression, which reached 98.1% accuracy, over Naive Bayes, which reached 82.2%.</li>
+                  <li>I tested the model on 5,200 articles that it had never seen.</li>
+                  <li>I documented its limits. The articles date from around 2016, so it needs testing on newer sources before real use.</li>
                 </ul>
               </div>
 
@@ -507,10 +517,12 @@
                 </div>
                 <h3>Automated Data Pipeline</h3>
                 <p class="project-summary">
-                  I am building a pipeline that collects records from a public source, checks and cleans them in Python, loads them into MySQL, and logs each run.
-                </p>
+            I am building a pipeline that collects records from a public source, validates and cleans them in Python, loads them into MySQL, and logs the health of every run.
+          </p>
+                <p class="decision"><strong>Why every load is safe to repeat</strong> A scheduled job will fail at some point. The load is designed so that running it again does not create duplicate records.</p>
+
                 <ul class="project-bullets" style="margin-bottom:0;">
-                  <li>The pipeline is designed to run again safely, with checks for duplicate and missing records.</li>
+                  <li>Each run checks for missing values, duplicates, and unexpected columns before anything is loaded.</li>
                   <li>The next step is a Power BI page that monitors the data in MySQL.</li>
                 </ul>
               </div>
@@ -841,6 +853,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

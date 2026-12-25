@@ -158,6 +158,10 @@
   });
 
   /* ---------- Project inline image galleries ---------- */
+  // GIFs replace the still image only when the visitor has not asked for reduced motion
+  if (motionOK) {
+    document.querySelectorAll('img[data-gif]').forEach(img => { img.src = img.dataset.gif; });
+  }
   const galleries = {};
   document.querySelectorAll('[data-gallery]').forEach(container => {
     const key = container.getAttribute('data-gallery');
@@ -166,7 +170,7 @@
     const caption = container.querySelector('.caption-text');
 
     const items = tabs.map(t => ({
-      src: t.getAttribute('data-img'),
+      src: (motionOK && t.getAttribute('data-gif')) || t.getAttribute('data-img'),
       alt: t.getAttribute('data-alt') || '',
       caption: t.getAttribute('data-caption') || ''
     }));
@@ -243,8 +247,9 @@
     btn.addEventListener('click', () => {
       const src = btn.getAttribute('data-lightbox-src');
       const retail = galleries.retail;
-      if (retail && src.includes('retail_01')) {
-        openLightbox(retail.items, 0);
+      const start = retail ? retail.items.findIndex(item => item.src === src) : -1;
+      if (start >= 0) {
+        openLightbox(retail.items, start);
       } else {
         openLightbox([{ src, caption: btn.getAttribute('data-lightbox-caption') || '', alt: '' }], 0);
       }
