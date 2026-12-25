@@ -1802,12 +1802,12 @@ button {
 .reveal {
   opacity: 1;
   transform: none;
-  transition: opacity 0.48s ease, transform 0.48s ease;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .js .reveal.pre {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(28px);
 }
 
 /* ==========================================================================
@@ -1982,16 +1982,6 @@ button {
 .ev-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
 .evidence.wait .ev-fill { transform: scaleX(0); }
 
-/* Hero query writes itself once, line by line */
-.sql-line { display: block; animation: sqlWrite 0.9s steps(36, end) both; }
-.sql-line:nth-child(1) { animation-delay: 0.35s; }
-.sql-line:nth-child(2) { animation-delay: 1.2s; }
-.sql-line:nth-child(3) { animation-delay: 2.1s; }
-@keyframes sqlWrite {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-
 /* ETL: a batch moves through the four stages */
 .etl-step-num { color: #7cc0ff; }
 .etl-step { border-color: rgba(74, 168, 255, 0.24); }
@@ -2068,6 +2058,55 @@ button {
 .filter-btn[class*="c-"][aria-pressed="true"]::before { background: #0a1122; }
 .project-media .ev-track { background: var(--paper-2); }
 .etl-panel.running .etl-step { box-shadow: 0 0 18px rgba(74, 168, 255, 0.08); }
+
+/* Hero dashboard: tilted, floating, and always drawing */
+.dash-wrap { position: relative; animation: dashFloat 7s ease-in-out infinite; }
+.dash { margin: 0; transform: perspective(1200px) rotateY(-6deg) rotateX(3deg); transition: transform 0.6s ease; }
+.dash-wrap:hover .dash { transform: perspective(1200px); }
+@keyframes dashFloat { 50% { transform: translateY(-10px); } }
+.dash .showcase-bar { justify-content: flex-start; gap: 12px; }
+.dash-body { display: grid; gap: 12px; padding: 14px; }
+.dash-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dash-kpis > div, .dash-chart { padding: 11px 13px; border-radius: 10px; background: var(--paper-2); }
+.dash-kpis strong { display: block; font-family: var(--font-serif); font-size: 1.42rem; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--ink); }
+.dash-kpis span, .dash-chart p { margin: 0; font-size: 12px; color: var(--ink-2); }
+.dash-chart svg { display: block; width: 100%; height: auto; margin-top: 6px; }
+.dash-chart .grid line { stroke: var(--rule); stroke-width: 1; }
+.dash-chart .axis text { fill: var(--ink-2); font-family: var(--font-sans); font-size: 9.5px; text-anchor: middle; }
+.bar { fill: #1b67b3; transform-box: fill-box; transform-origin: bottom; animation: barGrow 5s ease-in-out infinite; }
+.bar.peak { fill: #4aa8ff; filter: drop-shadow(0 0 5px rgba(74, 168, 255, 0.7)); }
+@keyframes barGrow { 0% { transform: scaleY(0.08); } 30%, 86% { transform: scaleY(1); } 100% { transform: scaleY(0.08); } }
+.draw { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 200; animation: lineDraw 5s ease-in-out infinite; }
+@keyframes lineDraw { 0%, 8% { stroke-dashoffset: 100; } 45%, 82% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -101; } }
+.dash-sql { margin: 0; padding: 12px 14px; min-height: 84px; border-radius: 10px; background: var(--screen); font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre-wrap; color: #d7e4fb; }
+.dash-sql .kw { color: var(--gold); }
+.dash-sql .fn { color: #7cc0ff; }
+.sql-cursor { display: inline-block; width: 7px; height: 14px; vertical-align: -2px; background: #7cc0ff; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.dash-chip { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 10px; border: 1px solid rgba(240, 195, 90, 0.5); background: #131d36; font-size: 12.5px; font-weight: 500; color: var(--ink); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); animation: dashFloat 6s ease-in-out infinite; }
+.dash-chip .icon { color: var(--gold); }
+.chip-top { top: -20px; right: 14px; animation-delay: -2s; }
+.chip-bottom { bottom: -36px; left: 14px; animation-delay: -4s; }
+
+.rotator { padding-right: 5px; border-right: 3px solid var(--gold); white-space: nowrap; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { border-color: transparent; } }
+.status-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #4fd89a; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(79, 216, 154, 0.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(79, 216, 154, 0); } }
+
+.hero-cta-row .btn-primary { position: relative; overflow: hidden; }
+.hero-cta-row .btn-primary::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-20deg); animation: shine 4s ease-in-out infinite; }
+@keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+.skill-card, .certs-list li { transition: opacity 0.8s ease, transform 0.35s ease, border-color 0.3s ease; }
+.skill-card:hover { transform: translateY(-4px); border-color: var(--c-line, var(--rule-strong)); }
+.certs-list li:hover { transform: translateX(5px); }
+
+@media (max-width: 780px) {
+  .dash { transform: none; }
+  .dash-kpis strong { font-size: 1.12rem; }
+  .dash-sql { font-size: 11px; min-height: 100px; }
+  .dash-wrap { margin-bottom: 22px; }
+}
 
 /* The main design decision in each project */
 .decision {

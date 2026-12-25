@@ -77,6 +77,83 @@
     }
   }
 
+  /* ---------- Count-up numbers (the real value is already in the HTML) ---------- */
+  function countUp(el) {
+    const final = el.textContent;
+    const match = final.match(/[\d,]+(\.\d+)?/);
+    if (!match) return;
+    const target = parseFloat(match[0].replace(/,/g, ''));
+    const decimals = match[1] ? match[1].length - 1 : 0;
+    const start = performance.now();
+    const duration = 1300;
+    (function step(now) {
+      const p = Math.min(Math.max((now - start) / duration, 0), 1);
+      if (p === 1) { el.textContent = final; return; }
+      const value = (target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US', {
+        minimumFractionDigits: decimals, maximumFractionDigits: decimals
+      });
+      el.textContent = final.replace(match[0], value);
+      requestAnimationFrame(step);
+    })(start);
+  }
+
+  if (motionOK) {
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        countObs.unobserve(entry.target);
+        countUp(entry.target);
+      });
+    }, { threshold: 0.8 });
+    document.querySelectorAll('[data-count], .metric-val').forEach(el => countObs.observe(el));
+  }
+
+  /* ---------- Rotating headline word ---------- */
+  const rotator = document.getElementById('rotator');
+  if (rotator && motionOK) {
+    const words = ['decisions', 'dashboards', 'insights', 'clear answers'];
+    let word = 0;
+    const erase = () => {
+      const text = rotator.textContent;
+      if (text.length > 1) {
+        rotator.textContent = text.slice(0, -1);
+        setTimeout(erase, 45);
+      } else {
+        word = (word + 1) % words.length;
+        type(1);
+      }
+    };
+    const type = length => {
+      rotator.textContent = words[word].slice(0, length);
+      if (length < words[word].length) setTimeout(type, 80, length + 1);
+      else setTimeout(erase, 2400);
+    };
+    setTimeout(erase, 2400);
+  }
+
+  /* ---------- SQL typed into the hero dashboard ---------- */
+  const heroSql = document.getElementById('heroSql');
+  if (heroSql && motionOK) {
+    const queries = [
+      heroSql.innerHTML,
+      '<span class="kw">SELECT</span> month, <span class="fn">SUM</span>(revenue) <span class="kw">AS</span> total,\n  <span class="fn">LAG</span>(<span class="fn">SUM</span>(revenue)) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> month)\n<span class="kw">FROM</span> orders <span class="kw">GROUP BY</span> month;'
+    ];
+    const cursor = '<span class="sql-cursor"></span>';
+    let query = 0;
+    const typeQuery = position => {
+      const html = queries[query];
+      if (position >= html.length) {
+        query = (query + 1) % queries.length;
+        setTimeout(typeQuery, 2800, 0);
+        return;
+      }
+      const next = html[position] === '<' ? html.indexOf('>', position) + 1 : position + 1;
+      heroSql.innerHTML = html.slice(0, next) + cursor;
+      setTimeout(typeQuery, html[position] === '<' ? 0 : 28, next);
+    };
+    typeQuery(0);
+  }
+
   /* ---------- Mobile navigation drawer ---------- */
   const menuToggle = document.getElementById('menuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');

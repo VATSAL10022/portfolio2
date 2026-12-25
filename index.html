@@ -9,13 +9,14 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:title" content="Vatsal Srivastava | Data Analyst Portfolio" />
   <meta property="og:description" content="A 2025 Computer Science graduate from VIT who works with SQL, Python, Power BI, Excel, and Tableau. Open to analyst, data science, data engineering, and IT operations roles." />
+  <link rel="canonical" href="https://vatsal-srivastava.onrender.com/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vatsal10022.github.io/portfolio2/" />
-  <meta property="og:image" content="https://vatsal10022.github.io/portfolio2/assets/og-image.png" />
+  <meta property="og:url" content="https://vatsal-srivastava.onrender.com/" />
+  <meta property="og:image" content="https://vatsal-srivastava.onrender.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vatsal Srivastava | Data Analyst Portfolio" />
   <meta name="twitter:description" content="Projects in SQL, Python, Power BI, Excel, and Tableau. Available to join immediately." />
-  <meta name="twitter:image" content="https://vatsal10022.github.io/portfolio2/assets/og-image.png" />
+  <meta name="twitter:image" content="https://vatsal-srivastava.onrender.com/assets/og-image.png" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1122'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23f0c35a'%3EVS%3C/text%3E%3C/svg%3E" />
@@ -25,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -80,8 +81,8 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="hero-eyebrow">Fresher based in Bengaluru, available immediately</p>
-          <h1>I turn raw data <br />into <em>clear decisions.</em></h1>
+          <p class="hero-eyebrow"><span class="status-dot" aria-hidden="true"></span>Fresher based in Bengaluru, available immediately</p>
+          <h1><span class="sr-only">I turn raw data into decisions</span><span aria-hidden="true">I turn raw data <br />into <em class="rotator" id="rotator">decisions</em></span></h1>
           <p class="hero-lead">
             I build analysis that holds up when people question it. The data cleaning is documented, the logic can be checked, and every dashboard leads to a decision. I work in <strong>SQL, Python, Power BI, Excel, and Tableau</strong>, and I graduated in Computer Science from <strong>VIT</strong> in 2025.
           </p>
@@ -121,33 +122,40 @@
           </div>
         </div>
 
-        <!-- Real Power BI Dashboard Preview -->
-        <figure class="hero-showcase" style="margin:0;">
-          <div class="showcase-bar">
-            <span class="showcase-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>Retail sales dashboard</span>
-            <span class="showcase-tag">Power BI</span>
-          </div>
-          <button type="button" class="showcase-img-btn" data-lightbox-src="assets/retail_01_sales_overview.png" data-lightbox-caption="Sales overview page of the retail Power BI dashboard" aria-label="Expand Power BI Sales Overview dashboard screenshot">
-            <img data-gif="assets/retail_tour.gif" src="assets/retail_01_sales_overview.png" alt="Power BI Sales Overview dashboard showing £16.56M total revenue, 36K orders, 6K customers, £454.83 average order value, monthly revenue trend, top 5 countries, and top 10 products" width="1437" height="745" />
-            <span class="zoom-hint">
-              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-              Inspect dashboard
-            </span>
-          </button>
-          <div class="showcase-sql" aria-label="Sample SQL query from the retail analysis project">
-            <span class="sql-line"><span class="cm">/* Score customers by how much they spend */</span></span>
-            <span class="sql-line"><span class="kw">SELECT</span> customer_id, <span class="fn">NTILE</span>(5) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> monetary) <span class="kw">AS</span> m_score</span>
-            <span class="sql-line"><span class="kw">FROM</span> customer_summary; <span class="cm">/* 5,839 customers */</span></span>
-          </div>
-          <figcaption class="showcase-footer">
-            <div>
-              <strong>Retail Sales and Customer Analysis</strong><br />
-              <span>£16.56M in revenue from 1.07M raw rows</span>
+        <!-- Live dashboard built from the retail project's figures -->
+        <div class="dash-wrap">
+          <figure class="hero-showcase dash">
+            <div class="showcase-bar">
+              <span class="showcase-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>Retail sales analysis</span>
             </div>
-            <button type="button" class="text-link" data-open-modal="retail">Read case study</button>
-          </figcaption>
-        </figure>
+            <div class="dash-body">
+              <div class="dash-kpis">
+                <div><strong data-count>£16.56M</strong><span>revenue analysed</span></div>
+                <div><strong data-count>36,414</strong><span>orders</span></div>
+                <div><strong data-count>5,839</strong><span>customers</span></div>
+              </div>
+              <div class="dash-chart">
+                <p>Orders by hour of day</p>
+                <svg viewBox="0 0 300 130" role="img" aria-label="Bar chart of orders by hour of day. Orders rise through the morning, peak at 12pm, and fall after 3pm.">
+                  <g class="grid"><line x1="0" y1="28" x2="300" y2="28"/><line x1="0" y1="56" x2="300" y2="56"/><line x1="0" y1="84" x2="300" y2="84"/><line x1="0" y1="112" x2="300" y2="112"/></g>
+                  <rect class="bar" x="8" y="110.8" width="18" height="1.2" rx="3" style="animation-delay:0.00s"/><rect class="bar" x="32" y="96.7" width="18" height="15.3" rx="3" style="animation-delay:0.08s"/><rect class="bar" x="56" y="72.6" width="18" height="39.4" rx="3" style="animation-delay:0.16s"/><rect class="bar" x="80" y="44.5" width="18" height="67.5" rx="3" style="animation-delay:0.24s"/><rect class="bar" x="104" y="40.5" width="18" height="71.5" rx="3" style="animation-delay:0.32s"/><rect class="bar peak" x="128" y="16.0" width="18" height="96.0" rx="3" style="animation-delay:0.40s"/><rect class="bar peak" x="152" y="27.8" width="18" height="84.2" rx="3" style="animation-delay:0.48s"/><rect class="bar" x="176" y="41.3" width="18" height="70.7" rx="3" style="animation-delay:0.56s"/><rect class="bar" x="200" y="50.1" width="18" height="61.9" rx="3" style="animation-delay:0.64s"/><rect class="bar" x="224" y="76.8" width="18" height="35.2" rx="3" style="animation-delay:0.72s"/><rect class="bar" x="248" y="94.3" width="18" height="17.7" rx="3" style="animation-delay:0.80s"/><rect class="bar" x="272" y="105.5" width="18" height="6.5" rx="3" style="animation-delay:0.88s"/>
+                  <path class="draw" pathLength="100" d="M17 104.8 L41 90.7 L65 66.6 L89 38.5 L113 34.5 L137 10.0 L161 21.8 L185 35.3 L209 44.1 L233 70.8 L257 88.3 L281 99.5"/>
+                  <g class="axis"><text x="17" y="126">7am</text><text x="137" y="126">12pm</text><text x="281" y="126">6pm</text></g>
+                </svg>
+              </div>
+              <pre class="dash-sql" id="heroSql" aria-label="SQL query from the retail project"><span class="kw">SELECT</span> customer_id,
+  <span class="fn">NTILE</span>(5) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> monetary) <span class="kw">AS</span> m_score
+<span class="kw">FROM</span> customer_summary;</pre>
+            </div>
+            <figcaption class="showcase-footer">
+              <strong>Retail Sales and Customer Analysis</strong>
+              <button type="button" class="text-link" data-open-modal="retail">Read case study</button>
+            </figcaption>
+          </figure>
+          <span class="dash-chip chip-top" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>Power BI dashboards</span>
+          <span class="dash-chip chip-bottom" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python and Pandas</span>
+        </div>
       </div>
 
       <dl class="facts">
@@ -227,6 +235,10 @@
             <div class="project-media" data-gallery="retail">
               <div class="media-tabs" role="tablist" aria-label="Retail Power BI dashboard pages">
                 <button type="button" class="media-tab" role="tab" aria-selected="true"
+                  data-img="assets/retail_01_sales_overview.png" data-gif="assets/retail_tour.gif"
+                  data-alt="Tour of the three Power BI pages, highlighting the November sales peak, the most valuable customers, and the busiest buying hours"
+                  data-caption="A tour of the three dashboard pages">Dashboard tour</button>
+                <button type="button" class="media-tab" role="tab" aria-selected="false"
                   data-img="assets/retail_cleaning.png" data-gif="assets/retail_cleaning.gif"
                   data-alt="Chart of rows left after each cleaning step, from 1,067,371 raw rows to 771,751 clean rows"
                   data-caption="Rows left after each cleaning step">Data cleaning</button>
@@ -244,14 +256,14 @@
                   data-caption="Customer retention by month and busiest buying hours">Retention</button>
               </div>
               <button type="button" class="media-stage" data-open-gallery="retail" aria-label="Open Retail Sales Power BI dashboard gallery full screen">
-                <img data-gif="assets/retail_cleaning.gif" src="assets/retail_cleaning.png" alt="Chart of rows left after each cleaning step, from 1,067,371 raw rows to 771,751 clean rows" loading="lazy" />
+                <img data-gif="assets/retail_tour.gif" src="assets/retail_01_sales_overview.png" alt="Tour of the three Power BI pages, highlighting the November sales peak, the most valuable customers, and the busiest buying hours" loading="lazy" />
                 <span class="zoom-hint">
                   <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                   View full screen
                 </span>
               </button>
               <div class="media-caption">
-                <span class="caption-text">Rows left after each cleaning step</span>
+                <span class="caption-text">A tour of the three dashboard pages</span>
                 <span>UCI Online Retail II</span>
               </div>
               <figure class="evidence">
@@ -416,6 +428,10 @@
             <div class="project-media" data-gallery="fakenews">
               <div class="media-tabs" role="tablist" aria-label="Fake News Classification model visuals">
                 <button type="button" class="media-tab" role="tab" aria-selected="true"
+                  data-img="assets/fakenews_scan.png" data-gif="assets/fakenews_scan.gif"
+                  data-alt="Illustration of the model scanning three articles and labelling each one reliable or unreliable"
+                  data-caption="How the model labels articles">How it works</button>
+                <button type="button" class="media-tab" role="tab" aria-selected="false"
                   data-img="assets/fakenews_cm.png"
                   data-alt="Confusion matrix for Logistic Regression on 5,200 test articles: 2,567 reliable true negatives, 30 false positives, 70 false negatives, 2,533 unreliable true positives"
                   data-caption="Correct and incorrect predictions on 5,200 test articles">Test results</button>
@@ -425,14 +441,14 @@
                   data-caption="The words that influenced one prediction">Prediction example</button>
               </div>
               <button type="button" class="media-stage" data-open-gallery="fakenews" aria-label="Open Fake News Classification visuals full screen">
-                <img src="assets/fakenews_cm.png" alt="Confusion matrix for Logistic Regression on 5,200 test articles: 2,567 reliable true negatives, 30 false positives, 70 false negatives, 2,533 unreliable true positives" loading="lazy" />
+                <img data-gif="assets/fakenews_scan.gif" src="assets/fakenews_scan.png" alt="Illustration of the model scanning three articles and labelling each one reliable or unreliable" loading="lazy" />
                 <span class="zoom-hint">
                   <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                   View full screen
                 </span>
               </button>
               <div class="media-caption">
-                <span class="caption-text">Correct and incorrect predictions on 5,200 test articles</span>
+                <span class="caption-text">How the model labels articles</span>
                 <span>20,800 labelled articles</span>
               </div>
               <figure class="evidence">
@@ -853,6 +869,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
