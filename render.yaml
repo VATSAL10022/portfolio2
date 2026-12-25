@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: vatsal-srivastava
+    name: vatsal-portfolio2
     runtime: static
     staticPublishPath: .
     buildCommand: ""

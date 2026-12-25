@@ -1,6 +1,6 @@
 # Vatsal Srivastava: Data Analytics Portfolio
 
-Personal portfolio site: https://vatsal-srivastava.onrender.com/
+Personal portfolio site: https://vatsal10022.github.io/portfolio2/
 
 ## Featured projects
 
